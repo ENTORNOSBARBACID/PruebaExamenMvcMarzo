@@ -1,0 +1,63 @@
+﻿@model IEnumerable<PruebaExamenMvcMarzo.Models.Cubo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdCubo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Modelo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Marca)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Imagen)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdCubo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Modelo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Marca)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Imagen)
+            </td>
+            <td>
+                    @Html.ActionLink("Update", "Update", new { id = item.IdCubo }) |
+                @Html.ActionLink("Details", "Details", new { id=item.IdCubo}) |
+                <a asp-action="AddCarrito" asp-route-id="@item.IdCubo">Añadir al carrito</a> |
+                    <a asp-action="AddFavoritos"
+                       asp-route-id="@item.IdCubo">
+                        Favorito
+                    </a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

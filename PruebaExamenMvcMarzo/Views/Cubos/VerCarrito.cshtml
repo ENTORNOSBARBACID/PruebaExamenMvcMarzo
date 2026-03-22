@@ -1,0 +1,76 @@
+﻿@model List<CuboCarrito>
+
+@{
+    ViewData["Title"] = "VerCarrito";
+    int precio = Context.Session.Get<List<CuboCarrito>>("CUBOS")?.Sum(c => c.Precio * c.Cantidad) ?? 0;
+}
+
+<h1>VerCarrito</h1>
+@if(Model != null)
+{
+    
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                IdCubo
+            </th>
+            <th>
+                Nombre
+            </th>
+            <th>
+                Modelo
+            </th>
+            <th>
+                Marca
+            </th>
+            <th>
+                Imagen
+            </th>
+            <th>
+                Precio
+            </th>
+            <th>
+                Cantidad
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdCubo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Modelo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Marca)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Imagen)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cantidad)
+            </td>
+                    <td><a asp-action="DeleteCarrito" asp-route-id="@item.IdCubo">Quitar Carrito</a> </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+    <h1> 
+        Precio total: @precio 
+    </h1>
+    <a asp-action="Comprar">Finalizar Compra</a>
+}
+else
+{
+    <h1>NO HAY ELEMENTOS EN EL CARRITO</h1>
+}

@@ -1,0 +1,48 @@
+﻿@using Microsoft.Extensions.Caching.Memory
+@inject IMemoryCache MemoryCache
+@{
+    int numCarrito = Context.Session.Get<List<CuboCarrito>>("CUBOS")?.Sum(c => c.Cantidad) ?? 0;
+    var favoritos = MemoryCache.Get<List<Cubo>>("FAVORITOS");
+    int numFavoritos = favoritos?.Count ?? 0;
+}
+
+﻿@if (Context.User.Identity.IsAuthenticated == false)
+{
+    //EFECTO OPTICO DEL LOGIN
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Managed"
+           asp-action="Login">
+            Log In
+        </a>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Cubos" asp-action="Index">Cubos</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Cubos" asp-action="VerCarrito">Ver carrito</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Cubos" asp-action="CubosFavoritos">Ver Favoritos</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Cubos" asp-action="VerCompras">Ver Compras</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Managed"
+           asp-action="Logout">
+            Log Out
+        </a>
+    </li>
+    <li class="nav-item">
+        Elementos en el carrito: @numCarrito
+    </li>
+    <li class="nav-item">
+       | Elementos Favoritos: @numFavoritos
+    </li>
+
+}
